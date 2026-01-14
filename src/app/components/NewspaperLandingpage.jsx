@@ -17,7 +17,7 @@ const NewspaperLanding = async() => {
  const newsData=await getNewsData()
  
 
-  console.log(newsData)
+
 if (!newsData || newsData.length === 0) return <div>Loading...</div>;
 
 const topNews=newsData?.data && newsData?.data?.top_news
