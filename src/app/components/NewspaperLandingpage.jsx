@@ -1,22 +1,28 @@
-import React from 'react';
+"use client";
+import React, { use, useEffect } from 'react';
 import { Play, ChevronRight, ChevronLeft } from 'lucide-react';
+import axios from 'axios';
 
-async function getNewsData() {
-  const res = await fetch('https://news-server.ubautomation.com/api/v1/home', {
-    // Next.js specific options:
-    next: { revalidate: 3600 } // Re-fetch data every hour
-  });
 
-  if (!res.ok) {
-    throw new Error('Failed to fetch data');
-  }
 
-  return res.json();
-}
-const NewspaperLanding = async() => {
- const newsData=await getNewsData()
+const NewspaperLanding = ({data}) => {
+
+  const [newsData, setNewsData] = React.useState([]);
+  const [error, setError] = React.useState(null);
+  useEffect(() => {
+    const fetchNewsData = async () => {
+      try {
+        const response = await axios.get('https://news-server.ubautomation.com/api/v1/home');
+        const data = await response.data;
+        setNewsData(data);
+      } catch (error) {
+        setError('Failed to fetch news data.');
+      }
+    }
+    fetchNewsData()
+  }, []);
  
-
+ 
 
 if (!newsData || newsData.length === 0) return <div>Loading...</div>;
 
@@ -26,6 +32,7 @@ const topNews1=topNews[0]
 const topNews2=topNews[1]
 const topNews3=topNews[2]
 const topNews4=topNews[3]
+
 
   return (
  <div className="bg-[#fcfcfc] min-h-screen text-slate-900 font-sans p-4 md:p-8">
